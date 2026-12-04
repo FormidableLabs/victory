@@ -9,7 +9,7 @@ const config: Config = {
   title,
   tagline,
   favicon: "favicon.ico",
-  url: "https://commerce.nearform.com/",
+  url: "https://nearform.com/",
   baseUrl: "/open-source/victory",
   onBrokenAnchors: "throw",
   onBrokenLinks: "throw",
@@ -101,7 +101,7 @@ const config: Config = {
       { property: "og:type", content: "website" },
       {
         property: "og:url",
-        content: "https://commerce.nearform.com/open-source/victory/",
+        content: "https://nearform.com/open-source/victory/",
       },
       { property: "og:title", content: `${title} - React Charting Components` },
       {
@@ -111,12 +111,12 @@ const config: Config = {
       {
         property: "og:image",
         content:
-          "https://commerce.nearform.com/open-source/victory/open-graph.png",
+          "https://nearform.com/open-source/victory/open-graph.png",
       },
       { property: "twitter:card", content: "summary_large_image" },
       {
         property: "twitter:url",
-        content: "https://commerce.nearform.com/open-source/victory/",
+        content: "https://nearform.com/open-source/victory/",
       },
       {
         property: "twitter:title",
@@ -129,7 +129,7 @@ const config: Config = {
       {
         property: "twitter:image",
         content:
-          "https://commerce.nearform.com/open-source/victory/open-graph.png",
+          "https://nearform.com/open-source/victory/open-graph.png",
       },
     ],
     docs: {
@@ -167,7 +167,7 @@ const config: Config = {
       logo: {
         alt: "Nearform logo",
         src: "img/nearform-logo-white.svg",
-        href: "https://commerce.nearform.com",
+        href: "https://nearform.com",
         width: 100,
         height: 100,
       },
