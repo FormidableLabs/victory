@@ -1,5 +1,11 @@
 # victory-box-plot
 
+## 38.2.0
+
+### Minor Changes
+
+- [#3128](https://github.com/FormidableLabs/victory/pull/3128) [`df6b955`](https://github.com/FormidableLabs/victory/commit/df6b955d8fbd92d1213405fc9924875d7d371ddb) - Updated lodash dependency
+
 ## 38.1.1
 
 No changes in this release.
