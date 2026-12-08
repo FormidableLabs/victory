@@ -344,8 +344,8 @@ importers:
   packages/victory-area:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -363,8 +363,8 @@ importers:
   packages/victory-axis:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -376,8 +376,8 @@ importers:
   packages/victory-bar:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -395,8 +395,8 @@ importers:
   packages/victory-box-plot:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -414,8 +414,8 @@ importers:
   packages/victory-brush-container:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       react-fast-compare:
         specifier: ^3.2.0
         version: 3.2.0
@@ -430,8 +430,8 @@ importers:
   packages/victory-brush-line:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       react-fast-compare:
         specifier: ^3.2.0
         version: 3.2.0
@@ -446,8 +446,8 @@ importers:
   packages/victory-candlestick:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -478,8 +478,8 @@ importers:
   packages/victory-chart:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       react-fast-compare:
         specifier: ^3.2.0
         version: 3.2.0
@@ -503,8 +503,8 @@ importers:
   packages/victory-core:
     dependencies:
       lodash:
-        specifier: ^4.17.21
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       react-fast-compare:
         specifier: ^3.2.0
         version: 3.2.0
@@ -519,8 +519,8 @@ importers:
   packages/victory-create-container:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-brush-container:
         specifier: 38.1.1
         version: link:../victory-brush-container
@@ -547,8 +547,8 @@ importers:
   packages/victory-cursor-container:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -560,8 +560,8 @@ importers:
   packages/victory-errorbar:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -576,8 +576,8 @@ importers:
   packages/victory-group:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       react-fast-compare:
         specifier: ^3.2.0
         version: 3.2.0
@@ -617,8 +617,8 @@ importers:
   packages/victory-legend:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -630,8 +630,8 @@ importers:
   packages/victory-line:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -649,8 +649,8 @@ importers:
   packages/victory-pie:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -665,8 +665,8 @@ importers:
   packages/victory-polar-axis:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -688,8 +688,8 @@ importers:
   packages/victory-selection-container:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -710,8 +710,8 @@ importers:
         specifier: ^5.0.1
         version: 5.0.1
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       react-fast-compare:
         specifier: ^3.2.0
         version: 3.2.0
@@ -726,8 +726,8 @@ importers:
   packages/victory-stack:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       react-fast-compare:
         specifier: ^3.2.0
         version: 3.2.0
@@ -754,8 +754,8 @@ importers:
   packages/victory-tooltip:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -846,8 +846,8 @@ importers:
         specifier: ^1.1.4
         version: 1.1.4
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -862,8 +862,8 @@ importers:
         specifier: 0.0.6
         version: 0.0.6
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       react-fast-compare:
         specifier: ^3.2.0
         version: 3.2.0
@@ -881,8 +881,8 @@ importers:
   packages/victory-zoom-container:
     dependencies:
       lodash:
-        specifier: ^4.17.19
-        version: 4.17.21
+        specifier: ^4.18.1
+        version: 4.18.1
       victory-core:
         specifier: 38.1.1
         version: link:../victory-core
@@ -7029,9 +7029,6 @@ packages:
 
   lodash.uniq@4.5.0:
     resolution: {integrity: sha512-xfBaXQd9ryd9dlSDvnvI0lvxfLJlYAZzXomUYzLKtUeOQvOP5piqAWuGtrhWeqaXK9hhoM/iyJc5AV+XfsX3HQ==}
-
-  lodash@4.17.21:
-    resolution: {integrity: sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==}
 
   lodash@4.18.1:
     resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
@@ -16700,8 +16697,6 @@ snapshots:
   lodash.memoize@4.1.2: {}
 
   lodash.uniq@4.5.0: {}
-
-  lodash@4.17.21: {}
 
   lodash@4.18.1: {}
 
