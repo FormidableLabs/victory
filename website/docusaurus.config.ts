@@ -9,12 +9,16 @@ const config: Config = {
   title,
   tagline,
   favicon: "favicon.ico",
-  url: "https://commerce.nearform.com/",
+  url: "https://nearform.com/",
   baseUrl: "/open-source/victory",
   onBrokenAnchors: "throw",
   onBrokenLinks: "throw",
-  onBrokenMarkdownLinks: "throw",
   onDuplicateRoutes: "throw",
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: "throw",
+    },
+  },
   i18n: {
     defaultLocale: "en",
     locales: ["en"],
@@ -28,6 +32,7 @@ const config: Config = {
           sidebarPath: "./sidebars.ts",
           sidebarCollapsed: true,
         },
+        blog: false,
         theme: {
           customCss: "./src/css/custom.css",
         },
@@ -64,11 +69,9 @@ const config: Config = {
         name: "tailwind-plugin",
         configurePostCss(postcssOptions) {
           postcssOptions.plugins = [
-            /* eslint-disable @typescript-eslint/no-require-imports */
-            require("postcss-import"),
-            require("tailwindcss"),
-            require("autoprefixer"),
-            /* eslint-enable @typescript-eslint/no-require-imports */
+            // Also handles vendor prefixes (no autoprefixer needed).
+            // eslint-disable-next-line @typescript-eslint/no-require-imports
+            require("@tailwindcss/postcss"),
           ];
           return postcssOptions;
         },
@@ -98,7 +101,7 @@ const config: Config = {
       { property: "og:type", content: "website" },
       {
         property: "og:url",
-        content: "https://commerce.nearform.com/open-source/victory/",
+        content: "https://nearform.com/open-source/victory/",
       },
       { property: "og:title", content: `${title} - React Charting Components` },
       {
@@ -107,13 +110,12 @@ const config: Config = {
       },
       {
         property: "og:image",
-        content:
-          "https://commerce.nearform.com/open-source/victory/open-graph.png",
+        content: "https://nearform.com/open-source/victory/open-graph.png",
       },
       { property: "twitter:card", content: "summary_large_image" },
       {
         property: "twitter:url",
-        content: "https://commerce.nearform.com/open-source/victory/",
+        content: "https://nearform.com/open-source/victory/",
       },
       {
         property: "twitter:title",
@@ -125,8 +127,7 @@ const config: Config = {
       },
       {
         property: "twitter:image",
-        content:
-          "https://commerce.nearform.com/open-source/victory/open-graph.png",
+        content: "https://nearform.com/open-source/victory/open-graph.png",
       },
     ],
     docs: {
@@ -164,7 +165,7 @@ const config: Config = {
       logo: {
         alt: "Nearform logo",
         src: "img/nearform-logo-white.svg",
-        href: "https://commerce.nearform.com",
+        href: "https://nearform.com",
         width: 100,
         height: 100,
       },

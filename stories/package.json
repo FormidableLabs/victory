@@ -1,0 +1,30 @@
+{
+  "name": "victory-stories",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "types:check": "tsc --pretty --noEmit",
+    "test": "vitest run --project markup --project interactions",
+    "test:interactions:watch": "vitest --project interactions",
+    "test:screenshots": "vitest run --project screenshots"
+  },
+  "dependencies": {
+    "lodash": "^4.18.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "seedrandom": "^3.0.5",
+    "victory": "workspace:*",
+    "victory-vendor": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.2",
+    "@vitest/browser-playwright": "^5.0.5",
+    "playwright": "^1.64.1",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}

@@ -1,3 +1,4 @@
+import type React from "react";
 import defaults from "lodash/defaults";
 import uniqBy from "lodash/uniqBy";
 import { Helpers, LabelHelpers, Scale, Axis } from "victory-core";
@@ -135,6 +136,7 @@ const getAxisAngle = (props: {
   return Helpers.radiansToDegrees(axisValue);
 };
 
+// eslint-disable-next-line max-params
 const getTickProps = (
   props: VictoryPolarAxisProps,
   calculatedValues: {
@@ -149,7 +151,6 @@ const getTickProps = (
   },
   tickValue,
   index,
-  // eslint-disable-next-line max-params
 ) => {
   const {
     axisType,
@@ -216,6 +217,7 @@ const getTickProps = (
       };
 };
 
+// eslint-disable-next-line max-params
 const getTickLabelProps = (
   props: VictoryPolarAxisProps,
   calculatedValues: {
@@ -230,7 +232,6 @@ const getTickLabelProps = (
   },
   tickValue,
   index,
-  // eslint-disable-next-line max-params
 ) => {
   const {
     axisType,
@@ -255,7 +256,8 @@ const getTickLabelProps = (
     scale,
     axisType,
   });
-  const { tickLabelComponent } = props;
+  const tickLabelComponent: React.ReactElement<any> | undefined =
+    props.tickLabelComponent;
   const labelPlacement = tickLabelComponent?.props.labelPlacement
     ? tickLabelComponent.props.labelPlacement
     : props.labelPlacement;
@@ -293,6 +295,7 @@ const getTickLabelProps = (
   };
 };
 
+// eslint-disable-next-line max-params
 const getGridProps = (
   props: VictoryPolarAxisProps,
   calculatedValues: {
@@ -307,7 +310,6 @@ const getGridProps = (
   },
   tickValue,
   index,
-  // eslint-disable-next-line max-params
 ) => {
   const {
     axisType,
@@ -366,7 +368,8 @@ const getAxisLabelProps = (
   },
 ) => {
   const { axisType, radius, style, origin } = calculatedValues;
-  const { axisLabelComponent } = props;
+  const axisLabelComponent: React.ReactElement<any> | undefined =
+    props.axisLabelComponent;
   if (axisType !== "radial") {
     return {};
   }

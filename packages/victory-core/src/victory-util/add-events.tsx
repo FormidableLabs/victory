@@ -11,7 +11,7 @@ import { VictoryCommonProps, VictoryDatableProps } from "./common-props";
 import { difference } from "./collection";
 import type { ComponentEvent } from "./events";
 import * as Events from "./events";
-import { isFunction, isNil } from "./helpers";
+import { getElementProps, isFunction, isNil } from "./helpers";
 
 // DISCLAIMER:
 // This file is not currently tested, and it is first on the list of files
@@ -37,9 +37,7 @@ export type MixinOptions = {
 };
 
 export interface EventMixinCommonProps
-  extends VictoryCommonProps,
-    VictoryDatableProps,
-    VictoryLabelableProps {}
+  extends VictoryCommonProps, VictoryDatableProps, VictoryLabelableProps {}
 
 /**
  * These methods will be implemented by the Mixin,
@@ -121,8 +119,9 @@ export interface VictoryComponentConfiguration<TProps> {
 /**
  * This represents the class itself, including static fields
  */
-export interface WrappedComponentClass<TProps>
-  extends VictoryComponentConfiguration<TProps> {
+export interface WrappedComponentClass<
+  TProps,
+> extends VictoryComponentConfiguration<TProps> {
   new (props: TProps): React.Component<TProps>;
 }
 
@@ -363,10 +362,9 @@ export function addEvents<
         return undefined;
       }
 
-      const currentProps =
-        component && typeof component === "object" && "props" in component
-          ? component.props
-          : undefined;
+      const currentProps = React.isValidElement(component)
+        ? getElementProps(component)
+        : undefined;
 
       if (this.hasEvents) {
         const baseEvents = this.getEvents(this.props, type, key);
@@ -414,7 +412,7 @@ export function addEvents<
           props.animate?.animationWhitelist) ||
         defaultAnimationWhitelist;
 
-      const Comp = this.constructor;
+      const Comp = this.constructor as React.ComponentType<TProps>;
 
       return (
         <VictoryTransition

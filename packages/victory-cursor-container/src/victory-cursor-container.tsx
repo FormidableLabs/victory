@@ -34,8 +34,7 @@ export interface VictoryCursorContainerProps extends VictoryContainerProps {
   ) => void;
 }
 
-interface VictoryCursorContainerMutatedProps
-  extends VictoryCursorContainerProps {
+interface VictoryCursorContainerMutatedProps extends VictoryCursorContainerProps {
   cursorValue: CoordinatesPropType | null;
   domain: { x: DomainTuple; y: DomainTuple };
 }
@@ -90,7 +89,9 @@ export const useVictoryCursorContainer = (
 
   const getPadding = () => {
     if (props.padding === undefined) {
-      const child = Array.isArray(props.children)
+      const child: React.ReactElement<any> | undefined = Array.isArray(
+        props.children,
+      )
         ? props.children.find((c: any) => {
             return isObject(c.props) && c.props.padding !== undefined;
           })

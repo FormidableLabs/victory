@@ -31,8 +31,7 @@ const fallbackProps = {
 
 export type VictoryStackTTargetType = "data" | "labels" | "parent";
 export interface VictoryStackProps
-  extends VictoryCommonProps,
-    VictoryMultiLabelableProps {
+  extends VictoryCommonProps, VictoryMultiLabelableProps {
   bins?: number | number[] | Date[];
   categories?: CategoryPropType;
   children?: React.ReactNode | React.ReactNode[];
@@ -58,7 +57,12 @@ const defaultProps = {
 const VictoryStackBase = (initialProps: VictoryStackProps) => {
   const { role } = VictoryStack;
   const propsWithDefaults = React.useMemo(
-    () => defaults({}, initialProps, defaultProps),
+    () =>
+      defaults(
+        { children: Helpers.withDefaultProps(initialProps.children) },
+        initialProps,
+        defaultProps,
+      ),
     [initialProps],
   );
   const { setAnimationState, getAnimationProps, getProps } =

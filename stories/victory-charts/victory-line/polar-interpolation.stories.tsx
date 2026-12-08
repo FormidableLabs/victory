@@ -1,5 +1,5 @@
 import React from "react";
-import type { Meta } from "@storybook/react";
+import type { Meta } from "../../utils/types";
 
 import {
   InterpolationPropType,
@@ -7,7 +7,7 @@ import {
   VictoryChart,
   VictoryLabel,
   VictoryTheme,
-} from "@/victory";
+} from "victory";
 
 import { getData } from "../../utils/data";
 import { Story, ComponentMeta } from "./config";
@@ -21,7 +21,11 @@ export const PolarInterpolation: Story = {
   args: {},
   render: (props) => {
     const makeInterpolationChart = (interpolation) => (
-      <VictoryChart polar theme={VictoryTheme[props.themeKey]}>
+      <VictoryChart
+        key={interpolation}
+        polar
+        theme={VictoryTheme[props.themeKey]}
+      >
         <VictoryLabel
           x={175}
           y={30}

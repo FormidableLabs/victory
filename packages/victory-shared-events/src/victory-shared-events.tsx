@@ -177,13 +177,15 @@ export class VictorySharedEvents extends React.Component<VictorySharedEventsProp
 
   getBaseProps(props) {
     const { container } = props;
-    const children = React.Children.toArray(this.props.children);
+    const children = React.Children.toArray(
+      Helpers.withDefaultProps(this.props.children),
+    );
     const childBaseProps = this.getBasePropsFromChildren(children);
     const parentBaseProps = container ? container.props : {};
     return Object.assign({}, childBaseProps, { parent: parentBaseProps });
   }
 
-  getBasePropsFromChildren(childComponents) {
+  getBasePropsFromChildren(childComponents): Record<string, any> {
     const iteratee = (child, childName) => {
       if (child.type && Helpers.isFunction(child.type.getBaseProps)) {
         const baseProps = child.props && child.type.getBaseProps(child.props);
@@ -263,7 +265,9 @@ export class VictorySharedEvents extends React.Component<VictorySharedEventsProp
       }, []);
     };
     const childNames = Object.keys(baseProps);
-    const childComponents = React.Children.toArray(props.children);
+    const childComponents = React.Children.toArray(
+      Helpers.withDefaultProps(props.children),
+    );
     return alterChildren(childComponents, childNames);
   }
 
@@ -316,7 +320,9 @@ export class VictorySharedEvents extends React.Component<VictorySharedEventsProp
     if (events) {
       return this.getContainer(this.props, this.baseProps, events);
     }
-    return React.cloneElement(this.props.container as React.ReactElement, {
+    const container = (this.props.container ||
+      this.props.groupComponent) as React.ReactElement<any>;
+    return React.cloneElement(container, {
       children: this.props.children,
     });
   }
