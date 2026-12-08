@@ -110,8 +110,7 @@ const config: Config = {
       },
       {
         property: "og:image",
-        content:
-          "https://nearform.com/open-source/victory/open-graph.png",
+        content: "https://nearform.com/open-source/victory/open-graph.png",
       },
       { property: "twitter:card", content: "summary_large_image" },
       {
@@ -128,8 +127,7 @@ const config: Config = {
       },
       {
         property: "twitter:image",
-        content:
-          "https://nearform.com/open-source/victory/open-graph.png",
+        content: "https://nearform.com/open-source/victory/open-graph.png",
       },
     ],
     docs: {
