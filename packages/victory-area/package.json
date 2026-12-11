@@ -1,6 +1,6 @@
 {
   "name": "victory-area",
-  "version": "38.1.1",
+  "version": "38.2.0",
   "description": "Area Component for Victory",
   "keywords": [
     "data visualization",
@@ -32,8 +32,8 @@
   "license": "MIT",
   "dependencies": {
     "lodash": "^4.18.1",
-    "victory-core": "38.1.1",
-    "victory-vendor": "38.1.1"
+    "victory-core": "38.2.0",
+    "victory-vendor": "38.2.0"
   },
   "peerDependencies": {
     "react": ">=18"
