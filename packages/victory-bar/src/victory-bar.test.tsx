@@ -78,6 +78,31 @@ describe("components/victory-bar", () => {
       expect(bars.length).toEqual(10);
     });
 
+    it.each([false, true])(
+      "keeps sparse bars from overlapping (horizontal: %s)",
+      (horizontal) => {
+        const data = [8, 18, 9].map((x) => ({ x, y: 4 }));
+        const getPath = vi.fn().mockReturnValue("M0,0");
+        render(
+          <VictoryBar
+            data={data}
+            domain={{ x: [0, 20] }}
+            width={400}
+            height={400}
+            padding={0}
+            horizontal={horizontal}
+            barRatio={0.8}
+            getPath={getPath}
+          />,
+        );
+
+        expect(getPath).toHaveBeenCalledTimes(3);
+        for (const [props] of getPath.mock.calls) {
+          expect(props.barWidth).toBeCloseTo(16);
+        }
+      },
+    );
+
     it("renders ordered bars when sortKey is passed", () => {
       const data = Helpers.range(5)
         .map((i) => ({ x: i, y: i }))

@@ -7,6 +7,7 @@ import {
   Scale,
   VictoryClipContainer,
 } from "victory-core";
+import { getBarWidth } from "./bar-helper-methods";
 
 export const getBarPosition = (props, datum) => {
   const getDefaultMin = (axis) => {
@@ -71,6 +72,35 @@ const getCalculatedValues = (props) => {
   return { style, data, scale, domain, origin };
 };
 
+const getSeriesBarWidth = (props) => {
+  const { barRatio, barWidth, data, polar, scale, style } = props;
+  if (
+    polar ||
+    barWidth ||
+    style.data?.width ||
+    barRatio > 1 ||
+    data.length < 2
+  ) {
+    return barWidth;
+  }
+
+  // Missing x values can put neighboring bars closer than the count-based width.
+  const positions = data
+    .map((datum) => scale.x(datum._x1 ?? datum._x))
+    .filter(Number.isFinite)
+    .sort((a, b) => a - b);
+  let spacing = Infinity;
+  for (let i = 1; i < positions.length; i++) {
+    const gap = positions[i] - positions[i - 1];
+    if (gap > 0) {
+      spacing = Math.min(spacing, gap);
+    }
+  }
+
+  const width = getBarWidth(undefined, { data, scale, barRatio, style: {} });
+  return width > spacing ? Math.max(1, spacing * (barRatio || 0.5)) : barWidth;
+};
+
 export const getBaseProps = (initialProps, fallbackProps) => {
   const modifiedProps = Helpers.modifyProps(initialProps, fallbackProps, "bar");
   const props = Object.assign(
@@ -99,9 +129,9 @@ export const getBaseProps = (initialProps, fallbackProps) => {
     width,
     labels,
     name,
-    barWidth,
     getPath,
   } = props;
+  const barWidth = getSeriesBarWidth(props);
   const initialChildProps = {
     parent: {
       horizontal,
