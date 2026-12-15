@@ -273,6 +273,22 @@ export const getBaseProps = (initialProps, fallbackProps) => {
   const columnWidths = getColumnWidths(props, groupedData);
   const rowHeights = getRowHeights(props, groupedData);
   const labelStyles = getLabelStyles(props);
+  // Labels are middle-anchored. Center all labels and symbols in a row
+  // within the extra height reserved for its multiline labels.
+  const rowOffsets: number[] = [];
+  groupedData.forEach(({ name: label, row, textSize }, index) => {
+    const labelStyle = labelStyles[index];
+    const { verticalAnchor } = labelStyle;
+    if (verticalAnchor && verticalAnchor !== "middle") {
+      return;
+    }
+    const lines = Array.isArray(label) ? label : String(label).split("\n");
+    if (lines.length > 1) {
+      const firstLine = TextSize.approximateTextSize(lines[0], labelStyle);
+      const extra = textSize.height - firstLine.height;
+      rowOffsets[row] = Math.max(rowOffsets[row] || 0, extra / 2);
+    }
+  });
   const titleDimensions = title
     ? getTitleDimensions(props)
     : { height: 0, width: 0 };
@@ -305,7 +321,8 @@ export const getBaseProps = (initialProps, fallbackProps) => {
     const dataStyle = defaults({}, datum.symbol, style.data, { fill: color });
     const eventKey = !Helpers.isNil(datum.eventKey) ? datum.eventKey : i;
     const offset = getOffset(datum, rowHeights, columnWidths);
-    const originY = y + borderPadding.top + datum.symbolSpacer;
+    const originY =
+      y + borderPadding.top + datum.symbolSpacer + (rowOffsets[datum.row] || 0);
     const originX = x + borderPadding.left + datum.symbolSpacer;
     const dataProps = {
       index: i,
