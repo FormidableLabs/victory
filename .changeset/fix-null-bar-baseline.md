@@ -2,4 +2,4 @@
 "victory-bar": patch
 ---
 
-Use the default bar baseline when a range endpoint is null.
+Use the default baseline for null bar inputs while keeping out-of-domain bars collapsed during zoom.
