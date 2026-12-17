@@ -1,5 +1,9 @@
 # victory-canvas
 
+## 38.2.1
+
+No changes in this release.
+
 ## 38.2.0
 
 ### Minor Changes
