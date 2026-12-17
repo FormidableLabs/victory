@@ -28,8 +28,8 @@ export const getBarPosition = (props, datum) => {
       ? new Date(defaultMin)
       : defaultMin;
   };
-  const _y0 = datum._y0 !== undefined ? datum._y0 : getDefaultMin("y");
-  const _x0 = datum._x0 !== undefined ? datum._x0 : getDefaultMin("x");
+  const _y0 = datum._y0 === undefined ? getDefaultMin("y") : datum._y0;
+  const _x0 = datum._x0 === undefined ? getDefaultMin("x") : datum._x0;
   return Helpers.scalePoint(props, Object.assign({}, datum, { _y0, _x0 }));
 };
 
@@ -59,8 +59,18 @@ const getCalculatedValues = (props) => {
     ? props.origin || Helpers.getPolarOrigin(props)
     : undefined;
 
-  let data = Data.getData(props);
-  data = Data.formatDataFromDomain(data, domain, 0);
+  // Normalize input baselines before the domain formatter can mark a bar as
+  // out of range with null. The position helper must retain that marker.
+  const points = Data.getData(props).map((datum) =>
+    datum._x0 === null || datum._y0 === null
+      ? {
+          ...datum,
+          _x0: datum._x0 === null ? undefined : datum._x0,
+          _y0: datum._y0 === null ? undefined : datum._y0,
+        }
+      : datum,
+  );
+  let data = Data.formatDataFromDomain(points, domain, 0);
 
   // when inside a zoom container, reset the _x and _y properties of each datum to the original
   // x and y property values so they will not be clipped. See https://github.com/FormidableLabs/victory/pull/2970

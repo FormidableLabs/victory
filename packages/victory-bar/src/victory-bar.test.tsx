@@ -1,7 +1,7 @@
 import * as React from "react";
 import { render, fireEvent, screen } from "@testing-library/react";
 import { VictoryChart } from "victory-chart";
-import { Helpers } from "victory-core";
+import { Helpers, Transitions, VictoryClipContainer } from "victory-core";
 
 import { isBar, getBarHeight } from "../../../test/helpers";
 import { Bar } from "./bar";
@@ -9,6 +9,87 @@ import { VictoryBar } from "./victory-bar";
 
 describe("components/victory-bar", () => {
   describe("default component rendering", () => {
+    it("uses the default baseline for a null range endpoint", () => {
+      const bar = (y0: number | null) => (
+        <VictoryBar
+          data={[{ x: 1, y: -8, y0 }]}
+          domain={{ x: [0, 2], y: [-10, -2] }}
+        />
+      );
+      const { container, rerender } = render(bar(-2));
+      const expected = container.querySelector("path")?.getAttribute("d");
+      expect(getBarHeight(expected ?? null)).toBeGreaterThan(0);
+
+      rerender(bar(null));
+      expect(container.querySelector("path")?.getAttribute("d")).toBe(expected);
+    });
+
+    it("uses the default baseline for a null y0 in a positive domain", () => {
+      const bar = (y0: number | null) => (
+        <VictoryBar
+          data={[{ x: 1, y: 4, y0 }]}
+          domain={{ x: [0, 2], y: [0, 10] }}
+        />
+      );
+      const { container, rerender } = render(bar(0));
+      const expected = container.querySelector("path")?.getAttribute("d");
+      expect(getBarHeight(expected ?? null)).toBeGreaterThan(0);
+
+      rerender(bar(null));
+      expect(container.querySelector("path")?.getAttribute("d")).toBe(expected);
+    });
+
+    it("keeps a bar above the y domain empty inside a zoom container", () => {
+      const { container } = render(
+        <VictoryBar
+          groupComponent={<VictoryClipContainer />}
+          data={[{ x: 1, y: 12, y0: 11 }]}
+          domain={{ x: [0, 2], y: [5, 10] }}
+        />,
+      );
+      const path = container.querySelector("path");
+      expect(path).not.toBeNull();
+      expect(getBarHeight(path?.getAttribute("d") ?? null)).toBe(0);
+    });
+
+    it("renders finite paths for the animations guide's exit transition", () => {
+      const before = vi.fn(() => ({ _y: 0, fill: "orange", label: "BYE" }));
+      const animate = { duration: 500, onExit: { duration: 500, before } };
+      const previous = (
+        <VictoryBar
+          animate={animate}
+          data={[
+            { x: 1, y: 4 },
+            { x: 2, y: 9 },
+            { x: 3, y: 6 },
+          ]}
+        />
+      );
+      const next = <VictoryBar animate={animate} data={[{ x: 1, y: 3 }]} />;
+      const transition = Transitions.getInitialTransitionState(previous, next);
+      expect(transition.nodesWillExit).toBe(true);
+      const getTransitionProps = Transitions.getTransitionPropsFactory(
+        { animate },
+        { ...transition, nodesDoneLoad: true },
+        vi.fn(),
+      );
+      const exiting = getTransitionProps(previous, 0);
+      expect(before).toHaveBeenCalledTimes(2);
+      expect(
+        exiting.data.filter((datum) => datum.label === "BYE"),
+      ).toHaveLength(2);
+
+      const { container } = render(
+        <VictoryBar data={exiting.data} domain={{ x: [0, 4], y: [2, 10] }} />,
+      );
+      const paths = [...container.querySelectorAll("path")];
+      expect(paths.length).toBeGreaterThan(0);
+      for (const path of paths) {
+        expect(path.getAttribute("d")).toMatch(/^M/);
+        expect(path.getAttribute("d")).not.toMatch(/undefined|NaN|Infinity/);
+      }
+    });
+
     it("attaches safe user props to the container component", () => {
       render(
         <VictoryBar
