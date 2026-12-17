@@ -1,5 +1,11 @@
 # victory-bar
 
+## 38.2.1
+
+### Patch Changes
+
+- [#3170](https://github.com/FormidableLabs/victory/pull/3170) [`b0baad2`](https://github.com/FormidableLabs/victory/commit/b0baad23d2edeea0fcd69cf2bcdb144a4a089340) - Use the default baseline for null bar inputs while keeping out-of-domain bars collapsed during zoom.
+
 ## 38.2.0
 
 ### Minor Changes
