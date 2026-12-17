@@ -24,6 +24,21 @@ describe("components/victory-bar", () => {
       expect(container.querySelector("path")?.getAttribute("d")).toBe(expected);
     });
 
+    it("uses the default baseline for a null y0 in a positive domain", () => {
+      const bar = (y0: number | null) => (
+        <VictoryBar
+          data={[{ x: 1, y: 4, y0 }]}
+          domain={{ x: [0, 2], y: [0, 10] }}
+        />
+      );
+      const { container, rerender } = render(bar(0));
+      const expected = container.querySelector("path")?.getAttribute("d");
+      expect(getBarHeight(expected ?? null)).toBeGreaterThan(0);
+
+      rerender(bar(null));
+      expect(container.querySelector("path")?.getAttribute("d")).toBe(expected);
+    });
+
     it("keeps a bar above the y domain empty inside a zoom container", () => {
       const { container } = render(
         <VictoryBar
