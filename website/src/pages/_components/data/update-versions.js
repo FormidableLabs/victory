@@ -24,16 +24,13 @@ const sortByVersion = (a, b) => {
 const output = execSync("npm view victory time --json");
 const data = JSON.parse(output.toString());
 
-delete data.modified;
-delete data.created;
-
 const downloads = Object.keys(data)
+  .filter((version) => /^\d+\.\d+\.\d+$/.test(version))
   .map((version) => ({
     version,
     // eslint-disable-next-line no-magic-numbers
     date: data[version].substr(0, 10),
   }))
-  .filter((v) => !(v.version.includes("next") || v.version.includes("alpha")))
   .sort(sortByVersion);
 
 const contents = `
