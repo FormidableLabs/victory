@@ -207,21 +207,25 @@ export function getChildren(initialProps, childComponents?, calculatedProps?) {
       ? getLabels(props, datasets, index)
       : child.props.labels;
     const name = child.props.name || `${parentName}-${role}-${index}`;
-    return React.cloneElement(
-      child,
-      Object.assign(
-        {
-          labels,
-          style,
-          key: `${name}-key-${index}`,
-          name,
-          data: getDataWithOffset(props, datasets[index], xOffset),
-          colorScale: getColorScale(props, child),
-          labelComponent: labelComponent || child.props.labelComponent,
-          xOffset,
-        },
-        childProps,
-      ),
+    const mergedProps = Object.assign(
+      {
+        labels,
+        style,
+        key: `${name}-key-${index}`,
+        name,
+        data: getDataWithOffset(props, datasets[index], xOffset),
+        colorScale: getColorScale(props, child),
+        labelComponent: labelComponent || child.props.labelComponent,
+        xOffset,
+      },
+      childProps,
     );
+    // Primitives (no role) use width/height as their own SVG attributes;
+    // only Victory children lay themselves out from the group's dimensions.
+    if (!role) {
+      delete mergedProps.width;
+      delete mergedProps.height;
+    }
+    return React.cloneElement(child, mergedProps);
   });
 }
