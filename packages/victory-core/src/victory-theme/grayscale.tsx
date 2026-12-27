@@ -1,3 +1,4 @@
+import { pieLayout } from "./pie-layout";
 import { VictoryThemeDefinition } from "./types";
 
 // *
@@ -252,9 +253,7 @@ export const grayscale: VictoryThemeDefinition = {
       labels: Object.assign({}, baseLabelStyles, { padding: 20 }),
     },
     colorScale,
-    width: 400,
-    height: 400,
-    padding: 50,
+    ...pieLayout,
   },
   scatter: Object.assign(
     {

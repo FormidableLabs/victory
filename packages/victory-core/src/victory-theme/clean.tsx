@@ -1,3 +1,4 @@
+import { pieLayout } from "./pie-layout";
 import { VictoryThemeDefinition } from "./victory-theme";
 
 // *
@@ -404,7 +405,7 @@ export const clean: VictoryThemeDefinition = {
       colorScale,
       cornerRadius: borderRadius,
     },
-    baseProps,
+    pieLayout,
   ),
   scatter: Object.assign(
     {

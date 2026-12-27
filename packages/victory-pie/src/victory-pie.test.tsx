@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { Helpers, Style } from "victory-core";
+import { Helpers, Style, VictoryTheme } from "victory-core";
 import {
   isCircularSector,
   getSvgCoordinatesAngleFromCartesianYAxis,
@@ -307,6 +307,82 @@ describe("components/victory-pie", () => {
         270,
       );
       expect(getSvgCoordinatesAngleFromCartesianYAxis(arcEnd)).toBeCloseTo(90);
+    });
+  });
+
+  describe("theme layout", () => {
+    it.each(["grayscale", "material", "clean"] as const)(
+      "keeps the default viewBox, center and outer radius with %s",
+      (name) => {
+        const { container } = render(
+          <VictoryPie theme={VictoryTheme[name]} data={labeledData} />,
+        );
+
+        expect(container.querySelector("svg")).toHaveAttribute(
+          "viewBox",
+          "0 0 400 400",
+        );
+        const slice = container.querySelector("path");
+        expect(slice).toHaveAttribute("transform", "translate(200, 200)");
+        // The clean theme also draws small arcs for the rounded corners.
+        expect(slice?.getAttribute("d")).toContain("A150,150,");
+      },
+    );
+
+    it("keeps per-slice radii in the same coordinate system when switching themes", () => {
+      const { container, rerender } = render(<VictoryPie />);
+      for (const theme of [VictoryTheme.material, VictoryTheme.clean]) {
+        rerender(
+          <VictoryPie
+            theme={theme}
+            data={labeledData}
+            innerRadius={50}
+            radius={({ datum }) => 50 + datum.y * 2}
+          />,
+        );
+
+        const slices = container.querySelectorAll("path");
+        expect(slices).toHaveLength(3);
+        expect(slices[2]).toHaveAttribute("transform", "translate(200, 200)");
+        expect(slices[2].getAttribute("d")).toContain("A160,160,");
+        expect(slices[2].getAttribute("d")).toContain("A50,50,");
+      }
+    });
+
+    it("respects a custom pie layout and explicit overrides", () => {
+      const theme = {
+        ...VictoryTheme.clean,
+        pie: {
+          ...VictoryTheme.clean.pie,
+          width: 500,
+          height: 300,
+          padding: 25,
+        },
+      };
+      const { container, rerender } = render(<VictoryPie theme={theme} />);
+      expect(container.querySelector("svg")).toHaveAttribute(
+        "viewBox",
+        "0 0 500 300",
+      );
+      expect(container.querySelector("path")?.getAttribute("d")).toContain(
+        "A125,125,",
+      );
+
+      rerender(
+        <VictoryPie
+          theme={theme}
+          width={360}
+          padding={40}
+          origin={{ x: 180, y: 160 }}
+        />,
+      );
+      expect(container.querySelector("svg")).toHaveAttribute(
+        "viewBox",
+        "0 0 360 300",
+      );
+      const slice = container.querySelector("path");
+      expect(slice).toHaveAttribute("transform", "translate(180, 160)");
+      expect(slice?.getAttribute("d")).toContain("A110,110,");
     });
   });
 
