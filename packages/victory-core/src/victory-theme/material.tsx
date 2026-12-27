@@ -1,3 +1,4 @@
+import { pieLayout } from "./pie-layout";
 import { VictoryThemeDefinition, VictoryThemePalette } from "./types";
 
 // *
@@ -282,7 +283,7 @@ export const material: VictoryThemeDefinition = {
         labels: Object.assign({}, baseLabelStyles, { padding: 20 }),
       },
     },
-    baseProps,
+    pieLayout,
   ),
   scatter: Object.assign(
     {
