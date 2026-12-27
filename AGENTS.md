@@ -58,6 +58,7 @@ pnpm stories:install  # Chromium for the stories' snapshot tests (Playwright)
 pnpm stories:interactions:watch  # interaction tests in a visible browser, slowed down (needs full Chromium; CONTRIBUTING)
 pnpm --filter victory-stories test -u   # update story snapshots (after `pnpm build`)
 pnpm stories:screenshots [-u]  # story screenshots in the CI image (Docker or Colima); -u updates
+pnpm --filter victory-docs docs:versions  # refresh and format the landing page chart's release history from npm
 pnpm docs:check-browser [--victory <version>]  # browser docs examples on esm.sh/jsDelivr (network; CI: PRs changing them, manual runs)
 ```
 

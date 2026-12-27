@@ -14,6 +14,7 @@ import {
   VictoryVoronoiContainer,
   Point,
 } from "victory";
+import victoryPackage from "victory/package.json";
 
 import downloads from "./data/downloads";
 import versions from "./data/versions";
@@ -54,8 +55,10 @@ const groupDownloadsByWeek = (dates) => {
   return weeklyDownloads;
 };
 
-const minorVersions = versions.data.filter((v) => v.version.endsWith("0"));
-const latestVersion = versions.data[0].version;
+const minorVersions = versions.data.filter((v) => v.version.endsWith(".0"));
+const latestVersion = /^\d+\.\d+\.\d+$/.test(victoryPackage.version)
+  ? victoryPackage.version
+  : versions.data[0].version;
 const voronoiBlacklist = minorVersions.map((v) => `ignore-${v.version}`);
 
 const LinkLabel = (props) => {

@@ -63,6 +63,14 @@ You can run the documentation website locally with the following command. It is 
 $ pnpm start:docs
 ```
 
+After a release, refresh the landing page chart from the repository root.
+
+```sh
+$ pnpm --filter victory-docs docs:versions
+```
+
+The command fetches stable release dates from npm and formats the generated `website/src/pages/_components/data/versions.js` file. Review and commit any changes.
+
 ### Browser docs examples
 
 [Using Victory in the Browser](website/docs/introduction/browser.mdx) has two no-build examples that load published Victory and React from esm.sh and jsDelivr. `pnpm docs:check-browser` checks them: it crawls each example's module graph to check that React loads once, then renders the page in headless Chromium (after `pnpm stories:install`), clicks "Randomize" and fails on any error. It also checks the jsDelivr remap advice: on another React, the page works with the documented remap line and fails without it. Pass `--victory <version>` to check another Victory version (a canary, or a release before the docs are bumped).
