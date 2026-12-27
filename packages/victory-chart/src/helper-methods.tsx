@@ -146,13 +146,21 @@ export function getChildren(props, childComponents, calculatedProps) {
       : defaults({}, child.props.style, { parent: baseStyle });
     const childProps = getChildProps(child, props, newCalculatedProps);
     const name = child.props.name || `${parentName}-${role}-${index}`;
+    // Victory children lay themselves out from the chart's dimensions, but
+    // primitives (no role) use width/height as their own SVG attributes, so
+    // only inject defined dimensions into Victory children.
+    const dimensions = role
+      ? {
+          ...(width !== undefined ? { width } : {}),
+          ...(height !== undefined ? { height } : {}),
+        }
+      : {};
     const newProps = defaults(
       {
+        ...dimensions,
         horizontal,
-        height,
         polar,
         theme,
-        width,
         style,
         name,
         origin: polar ? origin : undefined,

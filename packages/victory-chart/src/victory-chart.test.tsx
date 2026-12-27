@@ -112,6 +112,30 @@ describe("components/victory-chart", () => {
   });
 
   describe("primitive children", () => {
+    it("keeps width and height set on primitive children (#3121)", () => {
+      const { container } = render(
+        <VictoryChart>
+          <Rect {...{ x: 0, y: 0, width: 10, height: 10 }} className="p" />
+        </VictoryChart>,
+      );
+      const rect = container.querySelector("rect.p")!;
+
+      expect(rect.getAttribute("width")).toEqual("10");
+      expect(rect.getAttribute("height")).toEqual("10");
+    });
+
+    it("keeps child width and height when the chart sets its own (#3121)", () => {
+      const { container } = render(
+        <VictoryChart width={300} height={200}>
+          <Rect {...{ x: 0, y: 0, width: 10, height: 10 }} className="p" />
+        </VictoryChart>,
+      );
+      const rect = container.querySelector("rect.p")!;
+
+      expect(rect.getAttribute("width")).toEqual("10");
+      expect(rect.getAttribute("height")).toEqual("10");
+    });
+
     it("doesn't write chart props to their DOM elements (#3118)", () => {
       const error = vi.spyOn(console, "error").mockImplementation(() => {});
       // Spread: the primitives' prop types don't declare SVG attributes.
