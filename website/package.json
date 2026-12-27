@@ -6,6 +6,7 @@
     "docusaurus": "docusaurus",
     "start": "docusaurus start --port 5855 --no-open",
     "build": "docusaurus build --out-dir build/open-source/victory",
+    "docs:versions": "node src/pages/_components/data/update-versions.js && pnpm exec oxfmt src/pages/_components/data/versions.js",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
