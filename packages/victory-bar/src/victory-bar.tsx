@@ -8,6 +8,7 @@ import {
   VictoryTheme,
   addEvents,
   Data,
+  Datum,
   Domain,
   UserProps,
   EventPropTypeInterface,
@@ -65,6 +66,14 @@ const defaultData = [
   { x: 4, y: 4 },
 ];
 
+// Only animate range endpoints the bar actually has. Interpolating from
+// an undefined endpoint to zero would give D3 a NaN coordinate.
+const getInitialBar = (datum: Datum = {}) => ({
+  _y: 0,
+  ...(!Helpers.isNil(datum._y0) && { _y0: 0 }),
+  ...(!Helpers.isNil(datum._y1) && { _y1: 0 }),
+});
+
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 interface VictoryBarBase extends EventsMixinClass<VictoryBarProps> {}
 
@@ -89,7 +98,7 @@ class VictoryBarBase extends React.Component<VictoryBarProps> {
   static defaultTransitions = {
     onLoad: {
       duration: 2000,
-      before: () => ({ _y: 0, _y1: 0, _y0: 0 }),
+      before: getInitialBar,
       after: (datum) => ({ _y: datum._y, _y1: datum._y1, _y0: datum._y0 }),
     },
     onExit: {
@@ -98,7 +107,7 @@ class VictoryBarBase extends React.Component<VictoryBarProps> {
     },
     onEnter: {
       duration: 500,
-      before: () => ({ _y: 0, _y1: 0, _y0: 0 }),
+      before: getInitialBar,
       after: (datum) => ({ _y: datum._y, _y1: datum._y1, _y0: datum._y0 }),
     },
   };

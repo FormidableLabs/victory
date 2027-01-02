@@ -1,7 +1,13 @@
 import * as React from "react";
-import { render, fireEvent, screen } from "@testing-library/react";
+import { act, render, fireEvent, screen } from "@testing-library/react";
 import { VictoryChart } from "victory-chart";
-import { Helpers, Transitions, VictoryClipContainer } from "victory-core";
+import {
+  Helpers,
+  Timer,
+  TimerContext,
+  Transitions,
+  VictoryClipContainer,
+} from "victory-core";
 
 import { isBar, getBarHeight } from "../../../test/helpers";
 import { Bar } from "./bar";
@@ -89,6 +95,63 @@ describe("components/victory-bar", () => {
         expect(path.getAttribute("d")).not.toMatch(/undefined|NaN|Infinity/);
       }
     });
+
+    it("keeps intermediate paths finite when data shrinks after load", () => {
+      const timers = {
+        animationTimer: new Timer(),
+        transitionTimer: new Timer(),
+      };
+      // Step the chart without waiting for real animation frames.
+      const frames = new Map<number, (elapsed: number) => void>();
+      let id = 0;
+      timers.animationTimer.subscribe = (callback, duration) => {
+        frames.set(++id, (elapsed) => callback(elapsed, duration));
+        return id;
+      };
+      timers.animationTimer.unsubscribe = (key) => frames.delete(key);
+      const tick = (elapsed: number) => {
+        act(() => {
+          for (const frame of [...frames.values()]) frame(elapsed);
+        });
+      };
+
+      const chart = (ys: number[]) => (
+        <TimerContext.Provider value={timers}>
+          <VictoryChart animate={{ duration: 500 }}>
+            <VictoryBar
+              data={ys.map((y, x) => ({ x, y }))}
+              animate={{ onExit: { duration: 500, before: () => ({ _y: 0 }) } }}
+            />
+          </VictoryChart>
+        </TimerContext.Provider>
+      );
+
+      const { container, rerender } = render(chart([3, 4, 8]));
+      // Finish the axes and then the bars, as in the Animations guide.
+      tick(1000);
+      tick(2000);
+      const lastBar = () =>
+        container.querySelectorAll("path")[2].getAttribute("d");
+      const initialHeight = getBarHeight(lastBar());
+      rerender(chart([3, 4]));
+      tick(250);
+      const exiting = lastBar();
+      expect(exiting).not.toMatch(/undefined|NaN|Infinity/);
+      expect(getBarHeight(exiting)).toBeGreaterThan(0);
+      expect(getBarHeight(exiting)).toBeLessThan(initialHeight);
+    });
+
+    it.each(["onLoad", "onEnter"] as const)(
+      "starts both endpoints of range bars at zero on %s",
+      (transition) => {
+        const { before } = VictoryBar.defaultTransitions[transition];
+        expect(before({ _y: 8, _y0: 2, _y1: 8 })).toEqual({
+          _y: 0,
+          _y0: 0,
+          _y1: 0,
+        });
+      },
+    );
 
     it("attaches safe user props to the container component", () => {
       render(
